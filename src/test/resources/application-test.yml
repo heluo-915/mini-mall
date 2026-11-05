@@ -1,0 +1,24 @@
+spring:
+  config:
+    import: optional:file:./.local/test.yml
+  datasource:
+    url: ${TEST_DB_URL:jdbc:mysql://localhost:3307/mini_mall_test?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${TEST_DB_USERNAME:root}
+    password: ${TEST_DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations:
+        - file:./sql/000_core_schema.sql
+        - file:./sql/001_user_address.sql
+        - file:./sql/002_cart_item.sql
+        - file:./sql/003_multi_product_orders.sql
+        - file:./sql/004_payment.sql
+        - file:./sql/005_refund.sql
+        - file:./sql/006_order_expiration.sql
+
+app:
+  order:
+    expiration:
+      enabled: false

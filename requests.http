@@ -1,0 +1,92 @@
+# Copy http-client.env.example.json to ignored http-client.env.json and select dev.
+# IntelliJ HTTP Client stores login cookies automatically. Replace IDs in your local environment.
+
+### Register a normal user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{"username":"{{username}}","password":"{{password}}"}
+
+### Login as normal user
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"username":"{{username}}","password":"{{password}}"}
+
+### Current user
+GET {{baseUrl}}/auth/me
+
+### Product search
+GET {{baseUrl}}/products?pageNum=1&pageSize=10&keyword=
+
+### Categories
+GET {{baseUrl}}/categories
+
+### Address book
+GET {{baseUrl}}/addresses
+
+### Add to cart
+POST {{baseUrl}}/cart/items
+Content-Type: application/json
+
+{"productId":{{productId}},"quantity":1}
+
+### Cart
+GET {{baseUrl}}/cart
+
+### Checkout selected cart items
+POST {{baseUrl}}/orders/checkout
+Content-Type: application/json
+
+{"addressId":{{addressId}}}
+
+### My orders
+GET {{baseUrl}}/orders/my?pageNum=1&pageSize=10
+
+### My order detail
+GET {{baseUrl}}/orders/{{orderNo}}
+
+### Simulate payment (SUCCESS or FAILURE)
+POST {{baseUrl}}/orders/{{orderNo}}/payments/mock
+Content-Type: application/json
+
+{"outcome":"SUCCESS"}
+
+### Payment history
+GET {{baseUrl}}/orders/{{orderNo}}/payments
+
+### Apply for full refund
+POST {{baseUrl}}/orders/{{orderNo}}/refunds
+Content-Type: application/json
+
+{"reason":"申请整单退款"}
+
+### Refund history
+GET {{baseUrl}}/orders/{{orderNo}}/refunds
+
+### Cancel an unpaid order
+POST {{baseUrl}}/orders/{{orderNo}}/cancel
+
+### Login as administrator (replaces current session)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"username":"{{adminUsername}}","password":"{{adminPassword}}"}
+
+### Admin order list
+GET {{baseUrl}}/admin/orders?pageNum=1&pageSize=10
+
+### Admin order detail
+GET {{baseUrl}}/admin/orders/{{orderNo}}
+
+### Admin refund list
+GET {{baseUrl}}/admin/refunds?status=PENDING&pageNum=1&pageSize=10
+
+### Review refund
+POST {{baseUrl}}/admin/refunds/{{refundId}}/review
+Content-Type: application/json
+
+{"approved":true,"remark":"同意整单退款","outcome":"SUCCESS"}
+
+### Logout
+POST {{baseUrl}}/auth/logout

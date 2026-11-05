@@ -1,0 +1,28 @@
+package com.example.minimall.mapper;
+
+import com.example.minimall.entity.AppUser;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+@Mapper
+public interface AppUserMapper {
+
+    // 根据用户名查询用户
+    @Select("select id,username,password_hash,role,create_time from app_user where username=#{username}")
+    AppUser findByUsername(@Param("username") String username);
+
+    // 插入用户
+    @Insert("""
+    INSERT INTO app_user (username, password_hash, role)
+    VALUES (#{username}, #{passwordHash}, #{role})
+    """)
+    int insert(AppUser user);
+
+    @Select("select id,username,password_hash,role,create_time from app_user where id = #{id}")
+    AppUser findById(@Param("id") Long id);
+
+    @Select("SELECT id FROM app_user WHERE id = #{id} FOR UPDATE")
+    Long lockById(@Param("id") Long id);
+}

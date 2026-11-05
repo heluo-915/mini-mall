@@ -1,0 +1,4 @@
+# Local credentials live outside packaged resources and are ignored by Git.
+spring:
+  config:
+    import: optional:file:./.local/dev.yml
