@@ -10,17 +10,21 @@ public class ProductStatusUpdateRequest {
     @Max(value = 1,message = "商品状态只能是0（下架）或1（上架）")
     private Integer status;
 
+    // 创建上下架请求对象，并初始化字段
     public ProductStatusUpdateRequest() {
     }
 
+    // 创建上下架请求对象，并初始化字段
     public ProductStatusUpdateRequest(Integer status) {
         this.status = status;
     }
 
+    // 读取上下架请求中的目标上下架状态
     public Integer getStatus() {
         return status;
     }
 
+    // 设置上下架请求中的目标上下架状态
     public void setStatus(Integer status) {
         this.status = status;
     }

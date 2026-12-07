@@ -1,9 +1,6 @@
 package com.example.minimall.controller;
 
-import com.example.minimall.dto.ProductCreateRequest;
-import com.example.minimall.dto.ProductPageResponse;
-import com.example.minimall.dto.ProductStatusUpdateRequest;
-import com.example.minimall.dto.ProductUpdateRequest;
+import com.example.minimall.dto.*;
 import com.example.minimall.entity.Product;
 import com.example.minimall.exception.LoginFailedException;
 import com.example.minimall.service.ProductService;
@@ -27,6 +24,7 @@ public class ProductController {
     private final UserService userService;
     private final ProductImageUploadService imageUploadService;
 
+    // 通过构造方法初始化ProductController，并注入所需依赖
     public ProductController(
             ProductService productService,
             UserService userService,
@@ -35,6 +33,7 @@ public class ProductController {
         this.userService = userService;
         this.imageUploadService = imageUploadService;
     }
+    // 检查当前会话并确认操作用户具有管理员权限
     private void requireAdmin(HttpServletRequest httpRequest) {
         HttpSession session = httpRequest.getSession(false);
 
@@ -50,10 +49,12 @@ public class ProductController {
 
         userService.requireAdmin(userId);
     }
+    // 按商品编号查询商品详情
     @GetMapping("/{id}")
     public Product findById(@PathVariable("id") Long id) {
         return productService.findById(id);
     }
+    // 校验分页参数，按关键词和分类查询商品分页
     @GetMapping
     public ProductPageResponse findPage(@RequestParam(name="pageNum",defaultValue = "1") int pageNum,
                                         @RequestParam(name="pageSize",defaultValue = "10") int pageSize,
@@ -68,16 +69,22 @@ public class ProductController {
         }
         return productService.findPage(pageNum, pageSize, keyword.trim(), categoryId);
     }
+    // 校验新增参数与管理员权限，创建商品并以 201 返回编号和名称
     @PostMapping
-    public ResponseEntity<Void> create(
+    public ResponseEntity<ProductCreateResponse> create(
             @Valid @RequestBody ProductCreateRequest request,
             HttpServletRequest httpRequest) {
 
         requireAdmin(httpRequest);
-        productService.create(request);
+        Product product=productService.create(request);
+        ProductCreateResponse productCreateResponse=new ProductCreateResponse();
+        productCreateResponse.setId(product.getId());
+        productCreateResponse.setName(product.getName());
 
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        return ResponseEntity.status(HttpStatus.CREATED).body(productCreateResponse);
     }
+
+    // 修改指定编号商品的上下架状态（管理员操作）
     @PatchMapping("/{id}/status")
     public ResponseEntity<Void> updateStatus(
             @PathVariable("id") Long id,
@@ -89,6 +96,7 @@ public class ProductController {
 
         return ResponseEntity.noContent().build();
     }
+    // 接收商品图片文件，校验管理员权限后上传并返回图片地址
     @PostMapping("/{id}/image")
     public Map<String, String> uploadImage(
             @PathVariable("id") Long id,
@@ -98,6 +106,7 @@ public class ProductController {
         return Map.of("imageUrl", imageUploadService.upload(id, file));
     }
 
+    // 校验管理员权限，修改商品名称、价格和分类
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateInfo(

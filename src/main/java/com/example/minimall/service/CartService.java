@@ -22,12 +22,14 @@ public class CartService {
     private final ProductMapper productMapper;
     private final AppUserMapper userMapper;
 
+    // 通过构造方法初始化CartService，并注入所需依赖
     public CartService(CartMapper cartMapper, ProductMapper productMapper, AppUserMapper userMapper) {
         this.cartMapper = cartMapper;
         this.productMapper = productMapper;
         this.userMapper = userMapper;
     }
 
+    // 读取当前购物车，检查商品可购买性并计算勾选数量和金额
     @Transactional(readOnly = true)
     public CartResponse findAll(Long userId) {
         if (userMapper.findById(userId) == null) {
@@ -75,6 +77,7 @@ public class CartService {
         return response;
     }
 
+    // 锁定用户后新增或合并购物车数量，不预留商品库存
     @Transactional
     public Long add(Long userId, Long productId, int quantity) {
         lockOwner(userId);
@@ -98,6 +101,7 @@ public class CartService {
         return item.getId();
     }
 
+    // 检查记录归属及商品库存后修改购物车数量
     @Transactional
     public void updateQuantity(Long userId, Long id, int quantity) {
         lockOwner(userId);
@@ -106,6 +110,7 @@ public class CartService {
         cartMapper.updateQuantity(id, userId, quantity);
     }
 
+    // 检查记录归属，勾选时确认商品仍可购买
     @Transactional
     public void updateChecked(Long userId, Long id, boolean checked) {
         lockOwner(userId);
@@ -116,6 +121,7 @@ public class CartService {
         cartMapper.updateChecked(id, userId, checked);
     }
 
+    // 先清除勾选，再按需勾选当前可购买的商品
     @Transactional
     public void updateAllChecked(Long userId, boolean checked) {
         lockOwner(userId);
@@ -125,6 +131,7 @@ public class CartService {
         }
     }
 
+    // 检查记录归属后删除购物车记录
     @Transactional
     public void delete(Long userId, Long id) {
         lockOwner(userId);
@@ -132,6 +139,7 @@ public class CartService {
         cartMapper.deleteOwned(id, userId);
     }
 
+    // 查询当前用户拥有的购物车记录，不存在时抛出异常
     private CartItem findOwned(Long userId, Long id) {
         CartItem item = cartMapper.findOwned(id, userId);
         if (item == null) {
@@ -140,6 +148,7 @@ public class CartService {
         return item;
     }
 
+    // 检查商品是否存在、已上架且库存满足所需数量
     private void requirePurchasable(Long productId, int quantity) {
         Product product = productMapper.findById(productId);
         if (product == null) {
@@ -153,12 +162,14 @@ public class CartService {
         }
     }
 
+    // 锁定购物车所属用户，串行处理该用户的购物车修改
     private void lockOwner(Long userId) {
         if (userMapper.lockById(userId) == null) {
             throw new LoginFailedException("登录用户不存在，请重新登录");
         }
     }
 
+    // 构造购物车状态冲突对应的409异常
     private ResponseStatusException conflict(String message) {
         return new ResponseStatusException(HttpStatus.CONFLICT, message);
     }

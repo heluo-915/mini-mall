@@ -21,6 +21,7 @@ public class PaymentService {
     private final PaymentGateway gateway;
     private final com.example.minimall.config.OrderExpirationProperties expiration;
 
+    // 通过构造方法初始化PaymentService，并注入所需依赖
     public PaymentService(AppUserMapper users, OrderMapper orders, PaymentMapper payments, PaymentGateway gateway, com.example.minimall.config.OrderExpirationProperties expiration) {
         this.users = users;
         this.orders = orders;
@@ -29,19 +30,21 @@ public class PaymentService {
         this.expiration = expiration;
     }
 
+    // 检查订单是否存在且属于当前用户
     private Order requireOwned(Order order, Long userId) {
         if (order == null) throw new OrderNotFoundException("订单不存在");
         if (!userId.equals(order.getUserId())) throw new ForbiddenException("无权访问该订单");
         return order;
     }
 
+    // 锁定并校验待支付订单，模拟支付并保存流水及订单状态
     @Transactional
     public Payment mockPay(String orderNo, Long userId, MockPaymentRequest request) {
-        // This route must never drive a real payment provider or accept real success callbacks.
+        // 该接口只允许调用模拟支付渠道。
         if (!"MOCK".equals(gateway.channel())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "当前未启用模拟支付");
         }
-        // Same lock order as order cancellation: user first, then order. Only one can win.
+        // 与取消订单采用相同的加锁顺序，先锁用户，再锁订单。
         if (users.lockById(userId) == null) throw new LoginFailedException("请重新登录");
         Order order = requireOwned(orders.findForPayment(orderNo), userId);
         if (Integer.valueOf(2).equals(order.getOrderStatus())) {
@@ -59,8 +62,8 @@ public class PaymentService {
         String paymentNo = UUID.randomUUID().toString().replace("-", "");
         PaymentCommand command = new PaymentCommand(paymentNo, orderNo, order.getTotalAmount(),
                 request.getOutcome() == MockPaymentRequest.Outcome.FAILURE);
-        // Local MOCK only. A real provider needs asynchronous verification/reconciliation,
-        // rather than a network charge inside this database transaction.
+
+
         PaymentResult result = gateway.pay(command);
         if (result == null || !paymentNo.equals(result.paymentNo()) || result.amount() == null
                 || order.getTotalAmount().compareTo(result.amount()) != 0
@@ -88,6 +91,7 @@ public class PaymentService {
         return payments.findLatest(order.getId());
     }
 
+    // 检查订单归属后查询该订单的全部支付流水
     @Transactional(readOnly = true)
     public List<Payment> findHistory(String orderNo, Long userId) {
         Order order = requireOwned(orders.findByOrderNo(orderNo), userId);

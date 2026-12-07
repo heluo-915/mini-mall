@@ -1,4 +1,4 @@
--- Core schema only. No user data, passwords or production records.
+-- 初始化核心表结构，用户数据和凭据由各环境自行准备。
 
 SET NAMES utf8mb4;
 

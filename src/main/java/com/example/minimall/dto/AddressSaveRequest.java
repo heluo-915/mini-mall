@@ -33,24 +33,38 @@ public class AddressSaveRequest {
     @NotNull(message = "请选择是否设为默认地址")
     private Boolean isDefault = false;
 
+    // 读取地址保存请求中的收货人姓名
     public String getReceiverName() { return receiverName; }
+    // 设置地址保存请求中的收货人姓名
     public void setReceiverName(String receiverName) { this.receiverName = receiverName; }
 
+    // 读取地址保存请求中的收货人手机号
     public String getReceiverPhone() { return receiverPhone; }
+    // 设置地址保存请求中的收货人手机号
     public void setReceiverPhone(String receiverPhone) { this.receiverPhone = receiverPhone; }
 
+    // 读取地址保存请求中的省份
     public String getProvince() { return province; }
+    // 设置地址保存请求中的省份
     public void setProvince(String province) { this.province = province; }
 
+    // 读取地址保存请求中的城市
     public String getCity() { return city; }
+    // 设置地址保存请求中的城市
     public void setCity(String city) { this.city = city; }
 
+    // 读取地址保存请求中的区县
     public String getDistrict() { return district; }
+    // 设置地址保存请求中的区县
     public void setDistrict(String district) { this.district = district; }
 
+    // 读取地址保存请求中的详细地址
     public String getDetailAddress() { return detailAddress; }
+    // 设置地址保存请求中的详细地址
     public void setDetailAddress(String detailAddress) { this.detailAddress = detailAddress; }
 
+    // 读取地址保存请求中的是否为默认地址
     public Boolean getIsDefault() { return isDefault; }
+    // 设置地址保存请求中的是否为默认地址
     public void setIsDefault(Boolean isDefault) { this.isDefault = isDefault; }
 }

@@ -12,6 +12,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 @ConditionalOnProperty(name="app.order.expiration.enabled",havingValue="true",matchIfMissing=true)
 public class OrderExpirationSchedulingConfig {
+    // 装配超时订单扫描任务所需的调度组件
     @Bean
     public OrderExpirationScheduler orderExpirationScheduler(OrderMapper orders,
             OrderExpirationService expiration,OrderExpirationProperties properties) {

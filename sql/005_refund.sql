@@ -1,4 +1,4 @@
--- Additive migration. Order: 3 refund pending/processing, 4 refunded.
+-- 新增退款相关结构。订单状态 3 为待处理或处理中，4 为已退款。
 CREATE TABLE IF NOT EXISTS refund_request (
  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
  request_no VARCHAR(32) NOT NULL,

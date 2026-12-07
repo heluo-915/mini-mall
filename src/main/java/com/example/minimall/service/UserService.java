@@ -17,12 +17,14 @@ public class UserService {
     private final AppUserMapper appUserMapper;
     private final PasswordEncoder passwordEncoder;
 
+    // 通过构造方法初始化UserService，并注入所需依赖
     public UserService(
             AppUserMapper appUserMapper,
             PasswordEncoder passwordEncoder) {
         this.appUserMapper = appUserMapper;
         this.passwordEncoder = passwordEncoder;
     }
+    // 对密码计算 BCrypt 哈希并保存普通用户，用户名重复时转换为业务异常
     public void register(UserRegisterRequest request) {
         AppUser user = new AppUser();
 
@@ -37,6 +39,7 @@ public class UserService {
             throw new UsernameAlreadyExistsException("用户名已存在");
         }
     }
+    // 查询用户并核对密码，校验失败时抛出登录异常
     public AppUser authenticate(UserLoginRequest request) {
         AppUser user =appUserMapper.findByUsername(request.getUsername());
 
@@ -48,6 +51,7 @@ public class UserService {
 
         return user;
     }
+    // 检查指定用户是否具有管理员角色
     public void requireAdmin(Long userId) {
         AppUser user = appUserMapper.findById(userId);
 
@@ -59,6 +63,7 @@ public class UserService {
             throw new ForbiddenException("需要管理员权限");
         }
     }
+    // 查询指定编号的用户，不存在时抛出登录异常
     public AppUser findById(Long id) {
         AppUser user= appUserMapper.findById(id);
         // 不存在时抛出 LoginFailedException("登录用户不存在，请重新登录")

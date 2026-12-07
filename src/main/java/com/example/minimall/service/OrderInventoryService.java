@@ -13,10 +13,11 @@ import java.util.*;
 public class OrderInventoryService {
     private final OrderDetailMapper details;
     private final ProductMapper products;
+    // 通过构造方法初始化OrderInventoryService，并注入所需依赖
     public OrderInventoryService(OrderDetailMapper details,ProductMapper products) {
         this.details=details; this.products=products;
     }
-    // Cancellation status and all stock restoration must share the caller's transaction.
+    // 在调用方事务中按订单明细归还库存，并兼容历史单商品订单
     @Transactional(propagation=Propagation.MANDATORY)
     public void restore(Order order) {
         List<OrderItem> items=details.findItems(order.getId());

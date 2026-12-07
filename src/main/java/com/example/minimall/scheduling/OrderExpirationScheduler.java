@@ -15,9 +15,11 @@ public class OrderExpirationScheduler {
     private final OrderExpirationService expiration;
     private final OrderExpirationProperties properties;
     private long cursor;
+    // 通过构造方法初始化OrderExpirationScheduler，并注入所需依赖
     public OrderExpirationScheduler(OrderMapper orders,OrderExpirationService expiration,OrderExpirationProperties properties) {
         this.orders=orders; this.expiration=expiration; this.properties=properties;
     }
+    // 定时分批扫描超时订单，逐笔关闭并记录失败以便后续重试
     @Scheduled(fixedDelayString="${app.order.expiration.check-interval-ms:60000}",
                initialDelayString="${app.order.expiration.initial-delay-ms:60000}")
     public synchronized void closeExpiredOrders() {
@@ -30,7 +32,7 @@ public class OrderExpirationScheduler {
                 try {
                     if(expiration.closeIfExpired(candidate.getOrderNo())) closed++;
                 } catch(Exception ex) {
-                    // Continue to later IDs so an invalid old order cannot block the entire batch.
+                    // 继续处理编号更大的订单，避免一条异常记录阻塞整批。
                     log.error("Timeout close failed for order {}; transaction rolled back and will retry",candidate.getOrderNo(),ex);
                 }
             }

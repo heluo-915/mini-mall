@@ -28,6 +28,7 @@ public class ProductImageStorage {
     private final ProductImageService validator;
     private final Path productDirectory;
 
+    // 注入图片校验服务，并将上传配置转换为商品图片保存目录
     public ProductImageStorage(
             ProductImageService validator,
             @Value("${app.upload-dir:./uploads}") String uploadDirectory) {
@@ -35,10 +36,12 @@ public class ProductImageStorage {
         this.productDirectory = Path.of(uploadDirectory).toAbsolutePath().normalize().resolve("products");
     }
 
+    // 返回商品图片保存目录的绝对路径
     public Path getProductDirectory() {
         return productDirectory;
     }
 
+    // 校验图片后重新编码为PNG，使用随机文件名保存并返回访问路径
     public String save(MultipartFile file) {
         BufferedImage image = validator.readValidatedImage(file);
         String filename = UUID.randomUUID().toString().replace("-", "") + ".png";
@@ -67,6 +70,7 @@ public class ProductImageStorage {
     }
 
     // 只删除本服务生成的文件，不使用客户端文件名或任意路径。
+    // 仅删除本服务生成的受管图片路径，清理失败时记录日志
     public void deleteManagedImage(String imageUrl) {
         if (imageUrl == null || !MANAGED_IMAGE.matcher(imageUrl).matches()) {
             return;

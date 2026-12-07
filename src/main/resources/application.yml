@@ -10,6 +10,13 @@ spring:
     url: ${DB_URL:jdbc:mysql://localhost:3307/mini_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      connect-timeout: 500ms
+      timeout: 500ms
   servlet:
     multipart:
       max-file-size: 2MB
@@ -21,3 +28,6 @@ mybatis:
 
 app:
   upload-dir: ${UPLOAD_DIR:./uploads}
+  category-cache:
+    enabled: ${CATEGORY_CACHE_ENABLED:true}
+    namespace: ${CATEGORY_CACHE_NAMESPACE:mini-mall:local}

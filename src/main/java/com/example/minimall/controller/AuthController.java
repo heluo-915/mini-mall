@@ -20,10 +20,12 @@ public class AuthController {
 
     private final UserService userService;
 
+    // 通过构造方法初始化AuthController，并注入所需依赖
     public AuthController(UserService userService) {
         this.userService = userService;
     }
 
+    // 校验注册参数并创建用户，成功返回201
     @PostMapping("/register")
     public ResponseEntity<Void> register(
             @Valid @RequestBody UserRegisterRequest request) {
@@ -32,6 +34,7 @@ public class AuthController {
         // 返回201，无响应体
         return ResponseEntity.status(201).build();
     }
+    // 校验账号密码，建立登录会话并返回用户信息
     @PostMapping("/login")
     public UserLoginResponse login(
             @Valid @RequestBody UserLoginRequest request,
@@ -50,6 +53,7 @@ public class AuthController {
 
         return response;
     }
+    // 从当前会话读取登录用户并返回用户信息
     @GetMapping("/me")
     public UserLoginResponse currentUser(HttpServletRequest httpRequest) {
         HttpSession session = httpRequest.getSession(false);
@@ -73,6 +77,7 @@ public class AuthController {
 
         return response;
     }
+    // 注销当前会话，清除服务端登录状态
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpServletRequest httpRequest) {
         HttpSession session = httpRequest.getSession(false);

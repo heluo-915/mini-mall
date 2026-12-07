@@ -1,4 +1,4 @@
--- Additive and repeatable: preserve existing orders and statuses.
+-- 补充超时关单所需结构，可重复执行并保留已有订单和状态。
 SET @mini_mall_timeout_sql = IF(
  EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=DATABASE() AND table_name='orders' AND column_name='cancel_reason'),
  'SELECT 1',

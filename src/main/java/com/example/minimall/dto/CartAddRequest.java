@@ -14,8 +14,12 @@ public class CartAddRequest {
     @Digits(integer = 3, fraction = 0, message = "购买数量须为整数")
     private BigDecimal quantity;
 
+    // 读取购物车加购请求中的商品编号
     public Long getProductId() { return productId; }
+    // 设置购物车加购请求中的商品编号
     public void setProductId(Long productId) { this.productId = productId; }
+    // 读取购物车加购请求中的购物车商品数量
     public BigDecimal getQuantity() { return quantity; }
+    // 设置购物车加购请求中的购物车商品数量
     public void setQuantity(BigDecimal quantity) { this.quantity = quantity; }
 }

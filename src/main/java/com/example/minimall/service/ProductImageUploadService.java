@@ -16,11 +16,13 @@ public class ProductImageUploadService {
     private final ProductMapper productMapper;
     private final ProductImageStorage storage;
 
+    // 通过构造方法初始化ProductImageUploadService，并注入所需依赖
     public ProductImageUploadService(ProductMapper productMapper, ProductImageStorage storage) {
         this.productMapper = productMapper;
         this.storage = storage;
     }
 
+    // 保存新图片并条件更新商品图片地址，按事务结果清理新旧文件
     @Transactional
     public String upload(Long productId, MultipartFile file) {
         Product product = productMapper.findById(productId);
@@ -32,6 +34,7 @@ public class ProductImageUploadService {
         String newImageUrl = storage.save(file);
         try {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                // 事务提交后删除旧图，回滚后删除新图，结果未知时保留文件
                 @Override
                 public void afterCompletion(int status) {
                     if (status == STATUS_COMMITTED) {

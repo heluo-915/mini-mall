@@ -17,11 +17,13 @@ public class UserAddressService {
     private final UserAddressMapper addressMapper;
     private final AppUserMapper userMapper;
 
+    // 通过构造方法初始化UserAddressService，并注入所需依赖
     public UserAddressService(UserAddressMapper addressMapper, AppUserMapper userMapper) {
         this.addressMapper = addressMapper;
         this.userMapper = userMapper;
     }
 
+    // 确认用户存在后查询其全部收货地址
     @Transactional(readOnly = true)
     public List<UserAddress> findAll(Long userId) {
         if (userMapper.findById(userId) == null) {
@@ -30,6 +32,7 @@ public class UserAddressService {
         return addressMapper.findByUserId(userId);
     }
 
+    // 新增地址，并按请求或首条地址规则设置默认地址
     @Transactional
     public Long create(Long userId, AddressSaveRequest request) {
         lockOwner(userId);
@@ -44,6 +47,7 @@ public class UserAddressService {
         return address.getId();
     }
 
+    // 检查地址归属后修改地址，必要时调整默认地址
     @Transactional
     public void update(Long userId, Long id, AddressSaveRequest request) {
         lockOwner(userId);
@@ -56,6 +60,7 @@ public class UserAddressService {
         addressMapper.update(address);
     }
 
+    // 锁定用户并将其指定地址设为唯一默认地址
     @Transactional
     public void setDefault(Long userId, Long id) {
         lockOwner(userId);
@@ -64,6 +69,7 @@ public class UserAddressService {
         addressMapper.setDefault(id, userId);
     }
 
+    // 删除本人地址；删除默认地址时选择剩余地址作为默认
     @Transactional
     public void delete(Long userId, Long id) {
         lockOwner(userId);
@@ -77,6 +83,7 @@ public class UserAddressService {
         }
     }
 
+    // 查询属于指定用户的地址，不存在时抛出异常
     private UserAddress findOwned(Long userId, Long id) {
         UserAddress address = addressMapper.findOwned(id, userId);
         if (address == null) {
@@ -85,6 +92,7 @@ public class UserAddressService {
         return address;
     }
 
+    // 锁定用户记录，串行处理同一用户的默认地址变更
     private void lockOwner(Long userId) {
         // 即使还没有地址，也能锁住同一用户，串行执行该用户的默认地址修改。
         if (userMapper.lockById(userId) == null) {
@@ -92,6 +100,7 @@ public class UserAddressService {
         }
     }
 
+    // 将地址请求转换为实体，并清理文本两端空白
     private UserAddress fromRequest(Long userId, AddressSaveRequest request) {
         UserAddress address = new UserAddress();
         address.setUserId(userId);

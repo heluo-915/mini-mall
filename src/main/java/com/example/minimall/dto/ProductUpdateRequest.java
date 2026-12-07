@@ -23,26 +23,32 @@ public class ProductUpdateRequest {
     )
     private BigDecimal price;
     private Long categoryId;
+    // 读取修改商品请求中的名称
     public String getName() {
         return name;
     }
 
+    // 设置修改商品请求中的名称
     public void setName(String name) {
         this.name = name;
     }
 
+    // 读取修改商品请求中的商品价格
     public BigDecimal getPrice() {
         return price;
     }
 
+    // 设置修改商品请求中的商品价格
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
+    // 读取修改商品请求中的分类编号
     public Long getCategoryId() {
         return categoryId;
     }
 
+    // 设置修改商品请求中的分类编号
     public void setCategoryId(Long categoryId) {
         this.categoryId = categoryId;
     }

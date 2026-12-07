@@ -1,4 +1,4 @@
-# Local credentials live outside packaged resources and are ignored by Git.
+# 本地数据库配置放在项目根目录的 .local/dev.yml，该文件不参与打包或 Git 提交。
 spring:
   config:
     import: optional:file:./.local/dev.yml

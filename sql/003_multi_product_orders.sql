@@ -1,4 +1,4 @@
--- Additive migration: historical orders remain unchanged.
+-- 新增多商品订单所需的表，保留已有订单。
 CREATE TABLE IF NOT EXISTS order_item (
  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
  order_id BIGINT NOT NULL,

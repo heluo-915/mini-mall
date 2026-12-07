@@ -1,4 +1,4 @@
--- Additive migration. Order states: 0 unpaid, 1 cancelled, 2 paid.
+-- 新增支付相关结构。订单状态 0 为待支付，1 为已取消，2 为已支付。
 CREATE TABLE IF NOT EXISTS payment (
  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
  payment_no VARCHAR(32) NOT NULL,

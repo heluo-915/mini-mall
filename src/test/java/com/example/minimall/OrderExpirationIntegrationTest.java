@@ -188,7 +188,7 @@ class OrderExpirationIntegrationTest {
         String no=newOrder();
         org.mockito.Mockito.doAnswer(invocation -> {
             com.example.minimall.payment.PaymentCommand command=invocation.getArgument(0);
-            // Move the fixture deadline during the local channel call to exercise the final SQL guard.
+            // 在模拟渠道调用期间使测试订单超时，验证更新订单状态时仍会检查支付期限。
             jdbc.update("UPDATE orders SET create_time=DATE_SUB(CURRENT_TIMESTAMP,INTERVAL 31 MINUTE) WHERE order_no=?",no);
             return new com.example.minimall.payment.PaymentResult(true,command.paymentNo(),command.amount(),
                     "MOCK_BOUNDARY",java.time.LocalDateTime.now(),null);

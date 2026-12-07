@@ -19,18 +19,22 @@ public class UserRegisterRequest {
     )
     private String password;
 
+    // 读取注册请求中的用户名
     public String getUsername() {
         return username;
     }
 
+    // 设置注册请求中的用户名
     public void setUsername(String username) {
         this.username = username;
     }
 
+    // 读取注册请求中的请求中传入的密码
     public String getPassword() {
         return password;
     }
 
+    // 设置注册请求中的请求中传入的密码
     public void setPassword(String password) {
         this.password = password;
     }

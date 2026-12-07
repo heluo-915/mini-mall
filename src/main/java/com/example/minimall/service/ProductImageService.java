@@ -21,11 +21,13 @@ public class ProductImageService {
     private static final int MAX_IMAGE_WIDTH = 4096;
     private static final int MAX_IMAGE_HEIGHT = 4096;
 
+    // 校验上传图片的大小、格式和尺寸，并释放解码资源
     public void validateImage(MultipartFile file) {
         BufferedImage image = readValidatedImage(file);
         image.flush();
     }
 
+    // 检查真实图片内容、文件大小和像素尺寸，返回解码后的图片
     BufferedImage readValidatedImage(MultipartFile file) {
         // 先检查空文件，避免后面访问 null。
         if (file == null || file.isEmpty()) {
@@ -81,6 +83,7 @@ public class ProductImageService {
         }
     }
 
+    // 构造图片参数不合法对应的400异常
     private ResponseStatusException badRequest(String message) {
         return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }

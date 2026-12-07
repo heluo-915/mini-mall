@@ -1,92 +1,112 @@
-# Copy http-client.env.example.json to ignored http-client.env.json and select dev.
-# IntelliJ HTTP Client stores login cookies automatically. Replace IDs in your local environment.
+# 将 http-client.env.example.json 复制为 Git 忽略的 http-client.env.json，再选择 dev 环境。
+# IntelliJ HTTP Client 会保存登录 Cookie，请按本机数据调整环境里的编号。
 
-### Register a normal user
+### 注册普通用户
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {"username":"{{username}}","password":"{{password}}"}
 
-### Login as normal user
+### 普通用户登录
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {"username":"{{username}}","password":"{{password}}"}
 
-### Current user
+### 查询当前登录用户
 GET {{baseUrl}}/auth/me
 
-### Product search
+### 搜索商品
 GET {{baseUrl}}/products?pageNum=1&pageSize=10&keyword=
 
-### Categories
+### 查询商品分类
 GET {{baseUrl}}/categories
 
-### Address book
+### 查询收货地址
 GET {{baseUrl}}/addresses
 
-### Add to cart
+### 加入购物车
 POST {{baseUrl}}/cart/items
 Content-Type: application/json
 
 {"productId":{{productId}},"quantity":1}
 
-### Cart
+### 查询购物车
 GET {{baseUrl}}/cart
 
-### Checkout selected cart items
+### 结算已勾选商品
 POST {{baseUrl}}/orders/checkout
 Content-Type: application/json
 
 {"addressId":{{addressId}}}
 
-### My orders
+### 查询我的订单
 GET {{baseUrl}}/orders/my?pageNum=1&pageSize=10
 
-### My order detail
+### 查询我的订单详情
 GET {{baseUrl}}/orders/{{orderNo}}
 
-### Simulate payment (SUCCESS or FAILURE)
+### 模拟支付（SUCCESS 或 FAILURE）
 POST {{baseUrl}}/orders/{{orderNo}}/payments/mock
 Content-Type: application/json
 
 {"outcome":"SUCCESS"}
 
-### Payment history
+### 查询支付流水
 GET {{baseUrl}}/orders/{{orderNo}}/payments
 
-### Apply for full refund
+### 申请全额退款
 POST {{baseUrl}}/orders/{{orderNo}}/refunds
 Content-Type: application/json
 
 {"reason":"申请整单退款"}
 
-### Refund history
+### 查询退款申请
 GET {{baseUrl}}/orders/{{orderNo}}/refunds
 
-### Cancel an unpaid order
+### 取消待支付订单
 POST {{baseUrl}}/orders/{{orderNo}}/cancel
 
-### Login as administrator (replaces current session)
+### 管理员登录（替换当前登录身份）
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {"username":"{{adminUsername}}","password":"{{adminPassword}}"}
 
-### Admin order list
+### 管理员查询订单列表
 GET {{baseUrl}}/admin/orders?pageNum=1&pageSize=10
 
-### Admin order detail
+### 管理员查询订单详情
 GET {{baseUrl}}/admin/orders/{{orderNo}}
 
-### Admin refund list
+### 管理员查询退款申请
 GET {{baseUrl}}/admin/refunds?status=PENDING&pageNum=1&pageSize=10
 
-### Review refund
+### 管理员审核退款
 POST {{baseUrl}}/admin/refunds/{{refundId}}/review
 Content-Type: application/json
 
 {"approved":true,"remark":"同意整单退款","outcome":"SUCCESS"}
 
-### Logout
+### 退出登录
 POST {{baseUrl}}/auth/logout
+
+
+###
+POST localhost:8081/products
+Content-Type: application/json
+
+{
+  "name": "磁轴键盘",
+  "price": 299.90,
+  "stock": 10
+}
+
+###
+POST localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{adminUsername}}",
+  "password": "{{adminPassword}}"
+}
