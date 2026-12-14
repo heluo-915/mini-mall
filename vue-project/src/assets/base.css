@@ -1,0 +1,11 @@
+/* Mini Mall visual tokens, adapted from the Airbnb reference in awesome-design-md. */
+:root { color-scheme: light; --ink: #222222; --muted: #6a6a6a; --accent: #e62f53; --accent-soft: #fff0f3; --line: #ebebeb; --paper: #ffffff; --canvas: #ffffff; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; color: var(--ink); background: var(--canvas); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; }
+::selection { background: #ffdee5; }
